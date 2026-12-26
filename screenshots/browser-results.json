@@ -1,6 +1,6 @@
 {
-  "browser": "156.0.8078.79",
-  "extensionId": "fjdhkijilmhbhkcgklaciabeaelbhnkf",
+  "browser": "158.0.8127.18",
+  "extensionId": "emhekgmijapalemgaibapfkpfnbcnmip",
   "tests": [
     "manifest resources load; unsupported controller state; native popup has no-access state",
     "native permission denial is distinct from empty cookies",

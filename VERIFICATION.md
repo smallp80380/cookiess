@@ -122,3 +122,18 @@ Not verified by this run: Windows smoke and macOS (CI only), screen reader, Engl
 ### Visual redesign (same release)
 
 New palette, packaged Onest font (Cyrillic + Latin subsets, ~50 KB, OFL notice in `THIRD_PARTY_NOTICES.txt`), compact header, flag chips and continuous list sheet; see [DESIGN.md](DESIGN.md). The native-popup suite was re-run after the redesign: **22/22 passed**, popup still exactly 460×590 without horizontal scroll at 220+ rows. A theme-switch flash caused by colour transitions was found in the dark screenshot and removed. Screenshots and store compositions were regenerated.
+
+## Universal export compatibility — 2026-12-27
+
+Local run in Windows Subsystem for Linux (Ubuntu 26.04.1 LTS) using the native action popup suite against a fresh `dist/` build.
+
+| Item | Version / result |
+| --- | --- |
+| Node / Vite | Node 22.22.1 / Vite 7.3.8 (`dist/` built locally) |
+| Browser | Chrome for Testing 158.0.8127.18 (Playwright Chromium v1254; satisfies Chromium 154+) |
+| Playwright | 1.65.0 |
+| Native UI tools | Xvfb (`xvfb-run`), xdotool 3.20160805.1, ImageMagick 7.1.2-18 |
+| Command | `xvfb-run -a node scripts/browser-test.mjs` |
+| Result | **22 real browser checks passed**, 0 unhandled popup errors |
+
+The updated JSON export check passed: the export text is a plain Cookie-Editor/EditThisCookie array with `storeId: null`, no `id`, full `partitionKey` on partitioned rows and `sameSite: null` for Unspecified; the native `.json` download matched the exported row count. `screenshots/browser-results.json` and native popup captures were regenerated from this run (browser `158.0.8127.18`). All earlier suite checks (native consent, import variants, partial failures, partition scope, native incognito store) also passed.

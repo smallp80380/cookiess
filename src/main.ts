@@ -818,7 +818,7 @@ async function deleteMany(items: Cookie[], backup: boolean) {
     return;
   }
   if (!confirm(t('confirmRemoveMany', { n: items.length, host: context!.host }))) return;
-  if (backup) download(serialize(items, 'cookiess').text, 'cookiess', '-backup');
+  if (backup) download(serialize(items, 'cookie-editor').text, 'cookie-editor', '-backup');
   const removed: Cookie[] = [];
   const errors: string[] = [];
   // Short paths first reduce URL ambiguity without widening selected scope.
@@ -1020,11 +1020,10 @@ function openExport() {
   const format = select(
     t('exportFormat'),
     [
-      ['cookiess', t('formatCookiess')],
-      ['cookie-editor', 'Cookie-Editor JSON'],
+      ['cookie-editor', t('formatUniversal')],
       ['netscape', t('formatNetscape')],
     ],
-    'cookiess',
+    'cookie-editor',
   );
   formatLabel.append(format);
   panel.append(formatLabel);

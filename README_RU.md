@@ -32,7 +32,7 @@
 - **Полный редактор атрибутов** с проверкой ввода: домен, путь, Secure, HttpOnly, SameSite, срок, partition key. Префиксы `__Host-` и `__Secure-` проверяются по правилам браузера.
 - **Декодирование значений** — URL, Base64 и JWT показываются в читаемом виде.
 - **Безопасное удаление** — подтверждение, необязательная резервная копия и кнопка «Отменить», пока popup открыт.
-- **Импорт и экспорт** в Cookiess JSON, Cookie-Editor JSON и Netscape `cookies.txt` с предпросмотром, политикой конфликтов и прогрессом.
+- **Импорт и экспорт** в универсальном JSON (Cookie-Editor / EditThisCookie) и Netscape `cookies.txt`, а также импорт старых Cookiess JSON, DevTools/CDP и Playwright — с предпросмотром, политикой конфликтов и прогрессом.
 - **Русский и английский интерфейс**, светлая, тёмная и системная темы, горячая клавиша <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>.
 
 <table>
@@ -76,11 +76,12 @@
 
 | Формат | Что сохраняет | Ограничения |
 | --- | --- | --- |
-| **Cookiess JSON** | Все атрибуты Chrome и полный partition key | — |
-| **Cookie-Editor JSON** | Массив объектов, совместимый с Cookie-Editor | Не переносит store; `sameSite: null` означает Unspecified |
-| **Netscape `cookies.txt`** | Домен, путь, Secure, HttpOnly, срок, имя, значение | Теряет SameSite, store и partition; не допускает табуляций и переводов строк в значениях |
+| **Универсальный JSON** | Массив cookie, совместимый с Cookie-Editor и EditThisCookie: все атрибуты Chrome и полный `partitionKey` | `storeId` не переносится — Chrome берёт store текущей вкладки; `sameSite: null` означает Unspecified |
+| **Netscape `cookies.txt`** | Домен, путь, Secure, HttpOnly, срок, имя, значение | Теряет SameSite, store и partition; не допускает табуляций и переводов строк в значениях; подходит для curl, wget и yt-dlp |
 
-Импорт всегда пишет в store текущей вкладки, пропускает записи других доменов и не удаляет существующие cookies. Размер файла — до 10 МБ. Срок больше 400 дней сокращается до лимита Chrome, и это видно в предпросмотре.
+Экспорт по умолчанию — универсальный JSON-массив без проприетарной обёртки. Такой файл читают Cookie-Editor, EditThisCookie (включая V3) и большинство конвертеров; `partitionKey` остаётся в объекте cookie, поэтому partitioned cookies не теряются. `cookies.txt` пишется со стандартным заголовком Netscape, `#HttpOnly_` и сроком `0` для session cookies.
+
+Импорт понимает оба формата, а также старые архивы Cookiess JSON v1, JSON-массивы Cookie-Editor (Chrome и Firefox, с `null` в `storeId`, `sameSite`, `partitionKey`, `expirationDate`), EditThisCookie, Get cookies.txt LOCALLY, снимки Chrome DevTools/CDP и Playwright (`{"cookies": [...]}`), одиночный объект cookie и варианты `cookies.txt` с 6–7 полями. Импорт всегда пишет в store текущей вкладки, пропускает записи других доменов и не удаляет существующие cookies. Размер файла — до 10 МБ. Срок больше 400 дней сокращается до лимита Chrome, и это видно в предпросмотре.
 
 Восстановление cookies из файла не гарантирует, что сайт примет старую сессию.
 
@@ -132,7 +133,7 @@ src/
   main.ts        интерфейс popup
   api.ts         работа с Chrome API: доступ, запись, удаление, импорт
   domain.ts      правила доменов, identity cookies, проверка атрибутов
-  formats.ts     разбор и запись трёх форматов файлов
+  formats.ts     чтение и запись универсальных форматов и старых архивов
   view.ts        фильтры, сортировка, сроки
   decode.ts      URL, Base64, JWT
   i18n.ts        выбор языка; строки — в src/locales/
@@ -147,6 +148,7 @@ scripts/         браузерные тесты, упаковка, релизы
 
 ## Документация
 
+- [COMPATIBILITY.md](COMPATIBILITY.md) — совместимость форматов с Cookie-Editor, EditThisCookie, DevTools и другими инструментами
 - [ROADMAP.md](ROADMAP.md) — план развития
 - [CHANGELOG.md](CHANGELOG.md) — история изменений
 - [DESIGN.md](DESIGN.md) — визуальный стиль

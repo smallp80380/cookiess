@@ -587,9 +587,11 @@ try {
       await input('.search', 'renamed');
       await clickText('Экспорт');
       const json = JSON.parse(await evaluate("document.querySelector('.export-text').value"));
-      assert(json.cookies.length > 1);
-      assert.equal(json.format, 'cookiess');
-      assert(json.cookies.some((c) => c.partitionKey));
+      assert(Array.isArray(json));
+      assert(json.length > 1);
+      assert(json.every((c) => c.storeId === null && !('id' in c)));
+      assert(json.some((c) => c.partitionKey));
+      assert(json.some((c) => c.sameSite === null));
       await cdp.send('Browser.setDownloadBehavior', {
         behavior: 'allow',
         downloadPath: path.resolve('screenshots/downloads'),
@@ -600,9 +602,8 @@ try {
       const downloaded = readdirSync('screenshots/downloads').find((f) => f.endsWith('.json'));
       assert(downloaded, 'downloaded JSON exists');
       assert.equal(
-        JSON.parse(readFileSync(path.join('screenshots/downloads', downloaded), 'utf8')).cookies
-          .length,
-        json.cookies.length,
+        JSON.parse(readFileSync(path.join('screenshots/downloads', downloaded), 'utf8')).length,
+        json.length,
       );
       await clickText('Скопировать текст');
       assert.match(await evaluate('document.body.innerText'), /скопирован|Ctrl\+C/);

@@ -106,7 +106,7 @@ export const ru = {
   // Remove
   removeTitle: 'Удаление',
   removeSummary: 'Выбрано {selected}. Всего на {host}: {total}. Поиск не расширяет выбор.',
-  backupBeforeRemove: 'Сначала скачать резервную копию (Cookiess JSON)',
+  backupBeforeRemove: 'Сначала скачать резервную копию (универсальный JSON)',
   removeSelected: 'Удалить выбранные ({n})',
   removeAll: 'Удалить все cookies этого сайта ({n})',
   undoNote:
@@ -145,8 +145,8 @@ export const ru = {
   exportAll: 'Все cookies сайта ({n})',
   exportSelected: 'Выбранные ({n})',
   exportFormat: 'Формат',
-  formatCookiess: 'Cookiess JSON · все атрибуты',
-  formatNetscape: 'Netscape cookies.txt · с потерями',
+  formatUniversal: 'Универсальный JSON · Cookie-Editor / EditThisCookie',
+  formatNetscape: 'Netscape cookies.txt · для curl / wget (с потерями)',
   exportNote:
     'Поиск не меняет экспорт. Файлы содержат секретные значения: храните их бережно. Partitioned cookies экспортируются только в JSON.',
   exportManual: 'Текст для ручного копирования',
@@ -213,12 +213,12 @@ export const ru = {
   fUnknown: 'Запись {n}: неизвестные поля ({fields}) не переносятся.',
   fEmpty: 'Вставьте текст или выберите файл.',
   fJson: 'Некорректный JSON.',
-  fRoot: 'Ожидается Cookiess version 1 или массив Cookie-Editor.',
+  fRoot: 'Ожидается Cookiess version 1 или универсальный JSON (Cookie-Editor / EditThisCookie).',
   fTxtWarning:
     'cookies.txt не хранит SameSite, partitionKey и store. SameSite: unspecified; store: текущей вкладки.',
-  fTxtLine: 'Строка {n}: ожидаются 7 tab-полей, TRUE/FALSE и целый срок.',
+  fTxtLine: 'Строка {n}: ожидаются 6 или 7 tab-полей, TRUE/FALSE и неотрицательный срок.',
   fCookieEditor:
-    'Cookie-Editor JSON: storeId не переносится; Unspecified SameSite обозначается null. Для полного архива используйте Cookiess JSON.',
+    'Универсальный JSON: storeId не переносится, Chrome подставит store текущей вкладки; SameSite=Unspecified записывается как null — так его читают Cookie-Editor и EditThisCookie.',
   fTxtPartition:
     'cookies.txt не поддерживает partitioned cookies. Выберите JSON или только непартиционированные записи.',
   fTxtTabs: 'Tab и переводы строк нельзя сохранить в cookies.txt. Выберите JSON.',

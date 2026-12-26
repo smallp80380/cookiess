@@ -32,7 +32,7 @@ View, edit, import and export cookies — no server, no analytics, no network re
 - **A full attribute editor** with validation: domain, path, Secure, HttpOnly, SameSite, expiry and partition key. `__Host-` and `__Secure-` prefixes are checked against the browser’s rules.
 - **Decoded values** — URL-encoded, Base64 and JWT values are shown in readable form.
 - **Safe removal** — confirmation, an optional backup file, and Undo while the popup stays open.
-- **Import and export** in Cookiess JSON, Cookie-Editor JSON and Netscape `cookies.txt`, with a preview, a conflict policy and progress.
+- **Import and export** in universal JSON (Cookie-Editor / EditThisCookie) and Netscape `cookies.txt`, plus import of legacy Cookiess JSON, DevTools/CDP and Playwright files, with a preview, a conflict policy and progress.
 - **English and Russian UI**, light, dark and system themes, and the <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> shortcut.
 
 <table>
@@ -76,11 +76,12 @@ Works in Chrome 132+ and other Chromium-based browsers. In incognito it works on
 
 | Format | Keeps | Limits |
 | --- | --- | --- |
-| **Cookiess JSON** | Every Chrome attribute and the full partition key | — |
-| **Cookie-Editor JSON** | An array of objects compatible with Cookie-Editor | Drops the store; `sameSite: null` means Unspecified |
-| **Netscape `cookies.txt`** | Domain, path, Secure, HttpOnly, expiry, name, value | Loses SameSite, store and partition; no tabs or line breaks in values |
+| **Universal JSON** | A Cookie-Editor / EditThisCookie-compatible array: every Chrome attribute and the full `partitionKey` | `storeId` is not carried over — Chrome uses the current tab’s store; `sameSite: null` means Unspecified |
+| **Netscape `cookies.txt`** | Domain, path, Secure, HttpOnly, expiry, name, value | Loses SameSite, store and partition; no tabs or line breaks in values; works with curl, wget and yt-dlp |
 
-Import always writes to the store of the current tab, skips records for other domains and never deletes existing cookies. Files can be up to 10 MB. Lifetimes over 400 days are shortened to Chrome’s limit, and the preview says so.
+Export defaults to the universal JSON array with no proprietary wrapper. Cookie-Editor, EditThisCookie (including V3) and most converters read it; `partitionKey` stays on each cookie object, so partitioned cookies are not lost. `cookies.txt` uses the standard Netscape header, `#HttpOnly_` and expiry `0` for session cookies.
+
+Import understands both formats, as well as legacy Cookiess JSON v1 archives, Cookie-Editor arrays from Chrome and Firefox (`null` for `storeId`, `sameSite`, `partitionKey` or `expirationDate`), EditThisCookie, Get cookies.txt LOCALLY, Chrome DevTools/CDP and Playwright snapshots (`{"cookies": [...]}`), a single cookie object and `cookies.txt` variants with 6–7 fields. Import always writes to the store of the current tab, skips records for other domains and never deletes existing cookies. Files can be up to 10 MB. Lifetimes over 400 days are shortened to Chrome’s limit, and the preview says so.
 
 Restoring cookies from a file does not guarantee the site will accept the old session.
 
@@ -132,7 +133,7 @@ src/
   main.ts        popup interface
   api.ts         Chrome API: access, writes, removal, import
   domain.ts      domain rules, cookie identity, attribute validation
-  formats.ts     parsing and writing the three file formats
+  formats.ts     reading and writing universal formats and legacy archives
   view.ts        filters, sorting, expiry
   decode.ts      URL, Base64, JWT
   i18n.ts        language selection; strings live in src/locales/
@@ -149,6 +150,7 @@ Every commit to `main` that passes CI on Linux, Windows and macOS and the browse
 
 Project documents are written in Russian.
 
+- [COMPATIBILITY.md](COMPATIBILITY.md) — format compatibility with Cookie-Editor, EditThisCookie, DevTools and other tools (Russian)
 - [ROADMAP.md](ROADMAP.md) — plans
 - [CHANGELOG.md](CHANGELOG.md) — change history
 - [DESIGN.md](DESIGN.md) — visual direction (English)

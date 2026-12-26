@@ -32,7 +32,7 @@ try {
       '03-import.png',
       'Импорт с предпросмотром',
       'Сначала проверьте изменения.',
-      'JSON Cookiess, Cookie-Editor и cookies.txt. Видимые пропуски, ошибки и политика конфликтов.',
+      'Универсальный JSON (Cookie-Editor / EditThisCookie) и cookies.txt. Видимые пропуски, ошибки и политика конфликтов.',
       'import-dark.png',
       true,
     ],

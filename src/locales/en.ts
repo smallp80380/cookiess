@@ -103,7 +103,7 @@ export const en: Record<keyof typeof ru, string> = {
   removeTitle: 'Remove',
   removeSummary:
     '{selected} selected. Total on {host}: {total}. Search does not widen the selection.',
-  backupBeforeRemove: 'Download a backup first (Cookiess JSON)',
+  backupBeforeRemove: 'Download a backup first (universal JSON)',
   removeSelected: 'Remove selected ({n})',
   removeAll: 'Remove all cookies of this site ({n})',
   undoNote:
@@ -140,8 +140,8 @@ export const en: Record<keyof typeof ru, string> = {
   exportAll: 'All site cookies ({n})',
   exportSelected: 'Selected ({n})',
   exportFormat: 'Format',
-  formatCookiess: 'Cookiess JSON · all attributes',
-  formatNetscape: 'Netscape cookies.txt · lossy',
+  formatUniversal: 'Universal JSON · Cookie-Editor / EditThisCookie',
+  formatNetscape: 'Netscape cookies.txt · for curl / wget (lossy)',
   exportNote:
     'Search does not change the export. Files contain secret values: keep them safe. Partitioned cookies export only to JSON.',
   exportManual: 'Text for manual copying',
@@ -205,12 +205,12 @@ export const en: Record<keyof typeof ru, string> = {
   fUnknown: 'Record {n}: unknown fields ({fields}) are not carried over.',
   fEmpty: 'Paste text or choose a file.',
   fJson: 'Invalid JSON.',
-  fRoot: 'Expected Cookiess version 1 or a Cookie-Editor array.',
+  fRoot: 'Expected Cookiess version 1 or universal JSON (Cookie-Editor / EditThisCookie).',
   fTxtWarning:
     'cookies.txt does not store SameSite, partitionKey or store. SameSite: unspecified; store: the current tab’s.',
-  fTxtLine: 'Line {n}: expected 7 tab-separated fields, TRUE/FALSE and an integer expiry.',
+  fTxtLine: 'Line {n}: expected 6 or 7 tab-separated fields, TRUE/FALSE and a non-negative expiry.',
   fCookieEditor:
-    'Cookie-Editor JSON: storeId is not carried over; Unspecified SameSite is written as null. Use Cookiess JSON for a complete archive.',
+    'Universal JSON: storeId is not carried over and Chrome uses the current tab’s store; SameSite=Unspecified is written as null, as Cookie-Editor and EditThisCookie expect.',
   fTxtPartition:
     'cookies.txt does not support partitioned cookies. Choose JSON or only unpartitioned records.',
   fTxtTabs: 'Tabs and line breaks cannot be stored in cookies.txt. Choose JSON.',

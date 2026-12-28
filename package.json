@@ -34,7 +34,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "tldts": "^7.5.0"
+    "tldts": "^7.6.2"
   },
   "overrides": {
     "minimatch": "^11.0.8"
